@@ -1,0 +1,29 @@
+{
+  "info": { "name": "Kristallball Asset Management", "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json" },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000/api" },
+    { "key": "adminToken", "value": "" },
+    { "key": "commanderToken", "value": "" },
+    { "key": "logisticsToken", "value": "" }
+  ],
+  "item": [
+    { "name": "Login - Admin", "request": { "method": "POST", "url": "{{baseUrl}}/auth/login", "header": [{"key":"Content-Type","value":"application/json"}], "body": {"mode":"raw","raw":"{\"username\":\"admin_user\",\"password\":\"AdminPass123!\"}"} } },
+    { "name": "Login - Commander", "request": { "method": "POST", "url": "{{baseUrl}}/auth/login", "header": [{"key":"Content-Type","value":"application/json"}], "body": {"mode":"raw","raw":"{\"username\":\"commander_alpha\",\"password\":\"CommandPass123!\"}"} } },
+    { "name": "Login - Logistics", "request": { "method": "POST", "url": "{{baseUrl}}/auth/login", "header": [{"key":"Content-Type","value":"application/json"}], "body": {"mode":"raw","raw":"{\"username\":\"logistics_officer\",\"password\":\"LogisticsPass123!\"}"} } },
+    { "name": "Login - Wrong Password (expect 401)", "request": { "method": "POST", "url": "{{baseUrl}}/auth/login", "header": [{"key":"Content-Type","value":"application/json"}], "body": {"mode":"raw","raw":"{\"username\":\"admin_user\",\"password\":\"wrong\"}"} } },
+    { "name": "Get Dashboard (Admin)", "request": { "method": "GET", "url": "{{baseUrl}}/assets/dashboard", "header": [{"key":"Authorization","value":"Bearer {{adminToken}}"}] } },
+    { "name": "Commander tries baseId=2 (expect scoped to own base)", "request": { "method": "GET", "url": "{{baseUrl}}/assets/dashboard?baseId=2", "header": [{"key":"Authorization","value":"Bearer {{commanderToken}}"}] } },
+    { "name": "Create Purchase (Logistics)", "request": { "method": "POST", "url": "{{baseUrl}}/purchases", "header": [{"key":"Authorization","value":"Bearer {{logisticsToken}}"},{"key":"Content-Type","value":"application/json"}], "body": {"mode":"raw","raw":"{\"baseId\":1,\"equipmentTypeId\":1,\"quantity\":25}"} } },
+    { "name": "Get Purchases", "request": { "method": "GET", "url": "{{baseUrl}}/purchases", "header": [{"key":"Authorization","value":"Bearer {{adminToken}}"}] } },
+    { "name": "Create Transfer (valid)", "request": { "method": "POST", "url": "{{baseUrl}}/transfers", "header": [{"key":"Authorization","value":"Bearer {{logisticsToken}}"},{"key":"Content-Type","value":"application/json"}], "body": {"mode":"raw","raw":"{\"sourceBaseId\":1,\"destinationBaseId\":2,\"equipmentTypeId\":1,\"quantity\":5}"} } },
+    { "name": "Create Transfer - quantity 0 (expect 400)", "request": { "method": "POST", "url": "{{baseUrl}}/transfers", "header": [{"key":"Authorization","value":"Bearer {{logisticsToken}}"},{"key":"Content-Type","value":"application/json"}], "body": {"mode":"raw","raw":"{\"sourceBaseId\":1,\"destinationBaseId\":2,\"equipmentTypeId\":1,\"quantity\":0}"} } },
+    { "name": "Create Transfer - same base (expect 400)", "request": { "method": "POST", "url": "{{baseUrl}}/transfers", "header": [{"key":"Authorization","value":"Bearer {{logisticsToken}}"},{"key":"Content-Type","value":"application/json"}], "body": {"mode":"raw","raw":"{\"sourceBaseId\":1,\"destinationBaseId\":1,\"equipmentTypeId\":1,\"quantity\":5}"} } },
+    { "name": "Create Transfer - insufficient inventory (expect 409)", "request": { "method": "POST", "url": "{{baseUrl}}/transfers", "header": [{"key":"Authorization","value":"Bearer {{logisticsToken}}"},{"key":"Content-Type","value":"application/json"}], "body": {"mode":"raw","raw":"{\"sourceBaseId\":1,\"destinationBaseId\":2,\"equipmentTypeId\":1,\"quantity\":999999}"} } },
+    { "name": "Get Transfers", "request": { "method": "GET", "url": "{{baseUrl}}/transfers", "header": [{"key":"Authorization","value":"Bearer {{adminToken}}"}] } },
+    { "name": "Create Assignment (Commander)", "request": { "method": "POST", "url": "{{baseUrl}}/assignments", "header": [{"key":"Authorization","value":"Bearer {{commanderToken}}"},{"key":"Content-Type","value":"application/json"}], "body": {"mode":"raw","raw":"{\"baseId\":1,\"equipmentTypeId\":1,\"quantity\":5,\"assignee\":\"Cpl. Test\"}"} } },
+    { "name": "Create Expenditure (Commander)", "request": { "method": "POST", "url": "{{baseUrl}}/expenditures", "header": [{"key":"Authorization","value":"Bearer {{commanderToken}}"},{"key":"Content-Type","value":"application/json"}], "body": {"mode":"raw","raw":"{\"baseId\":1,\"equipmentTypeId\":5,\"quantity\":50,\"reason\":\"Training\"}"} } },
+    { "name": "Get Audit Logs (Admin)", "request": { "method": "GET", "url": "{{baseUrl}}/audit-logs", "header": [{"key":"Authorization","value":"Bearer {{adminToken}}"}] } },
+    { "name": "Get Audit Logs (Logistics, expect 403)", "request": { "method": "GET", "url": "{{baseUrl}}/audit-logs", "header": [{"key":"Authorization","value":"Bearer {{logisticsToken}}"}] } },
+    { "name": "Unauthenticated request (expect 401)", "request": { "method": "GET", "url": "{{baseUrl}}/assets" } }
+  ]
+}

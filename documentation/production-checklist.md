@@ -1,0 +1,21 @@
+# Production Checklist
+
+- [ ] Login works; JWT issued and validated
+- [ ] Passwords stored as Bcrypt hashes only
+- [ ] RBAC enforced server-side (not just hidden in UI)
+- [ ] Base isolation enforced server-side for Base Commander
+- [ ] Admin sees all bases; Commander sees only assigned base
+- [ ] Logistics Officer restricted to Purchases/Transfers scope
+- [ ] Purchases create + list work
+- [ ] Transfers are atomic (all-or-nothing, verified via forced-failure test)
+- [ ] Insufficient inventory rejected with 409 on transfer/assignment/expenditure
+- [ ] Assignments and Expenditures work and reduce closing balance
+- [ ] Audit log entry created for every mutating action
+- [ ] Dashboard values match manual SQL aggregation spot-check
+- [ ] Filters (base, equipment, date range) work on dashboard
+- [ ] Net Movement modal opens and totals reconcile
+- [ ] Frontend responsive down to mobile widths
+- [ ] `node_modules` and `.env` excluded from source archive
+- [ ] `schema.sql` included and matches `prisma/schema.prisma`
+- [ ] README complete with setup/deploy/credentials
+- [ ] Demo passwords rotated before any real deployment
