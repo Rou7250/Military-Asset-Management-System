@@ -95,6 +95,7 @@ All endpoints except `/api/auth/login` require `Authorization: Bearer <token>`.
 | GET | `/api/assets` | All | Closing balances per base/equipment |
 | GET | `/api/assets/:id` | All | Detail for one equipment type |
 | GET | `/api/assets/dashboard` | All | Filters: `baseId, equipmentTypeId, startDate, endDate` |
+- **Live application:** [military-asset-management-frontent.onrender.com](https://military-asset-management-frontent.onrender.com)
 | POST | `/api/purchases` | Admin, Logistics | Create purchase |
 | GET | `/api/purchases` | All | Base-scoped for Commander |
 | GET | `/api/purchases/:id` | All | |
